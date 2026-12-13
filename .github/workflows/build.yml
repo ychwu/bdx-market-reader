@@ -1,0 +1,54 @@
+name: Build and verify
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: ./build.ps1
+      - name: Sign release builds only
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2
+        with:
+          endpoint: https://eus.codesigning.azure.net
+          signing-account-name: bdx
+          certificate-profile-name: bdxrelease
+          files: ${{ github.workspace }}\build\BDXMarketReader.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          Move-Item build/SHA256SUMS build/UNSIGNED.sha256
+          ./verify.ps1 build/BDXMarketReader.exe build/UNSIGNED.sha256
+          (Get-FileHash build/BDXMarketReader.exe).Hash + '  BDXMarketReader.exe' | Set-Content build/SHA256SUMS -Encoding ascii
+      - if: github.event_name == 'push'
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        with:
+          subject-path: build/BDXMarketReader.exe
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: BDXMarketReader-x64
+          path: |
+            build/BDXMarketReader.exe
+            build/SHA256SUMS
+            build/UNSIGNED.sha256
+          if-no-files-found: error
