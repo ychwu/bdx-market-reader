@@ -2,9 +2,13 @@
 
 Built for the [BDX app](https://bdx.gg/app).
 
-**BDX Market Reader is READ-ONLY.** It can’t move items, spend silver, or place orders.
+**BDX Market Reader is READ-ONLY.** You open Central Market yourself. The reader can’t move items, spend silver, or place orders.
 
-It shows the items and silver in your Black Desert Online Central Market warehouse. It excludes items listed for sale and silver reserved for buy orders.
+- It doesn’t read or modify game memory, hook into the game client, or change game files.
+- It doesn’t send or modify network packets.
+- It doesn’t automate gameplay in any way. It runs no macros and sends no keyboard, mouse, or controller inputs.
+
+The reader shows the items and silver in your Black Desert Online Central Market warehouse. It excludes items listed for sale and silver reserved for buy orders.
 
 You can also [download the reader](https://github.com/ychwu/bdx-market-reader/releases/latest) and [save a CSV without BDX](#save-your-warehouse-to-a-csv).
 
@@ -14,7 +18,7 @@ When you open Central Market, the game asks for your warehouse contents. The rea
 
 Windows restricts access to tracing because it can expose sensitive information. When you approve the prompt, a separate copy of the reader starts the trace. **Only that copy runs as administrator.** You can leave BDX and PowerShell running normally.
 
-The reader filters events to the game client and checks request addresses in memory to find the warehouse response. It stops after reading a complete response or after 60 seconds. It doesn’t read game memory, send network requests, or save a trace file.
+The reader filters events to the game client and checks request addresses to find the warehouse response. It processes the data in its own memory and stops after reading a complete response or after 60 seconds. It doesn’t save a trace file.
 
 Only the silver balance and item details go back to BDX or your terminal. If you export a CSV, anyone with the file can see those holdings.
 
