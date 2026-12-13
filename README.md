@@ -2,7 +2,9 @@
 
 Built for the [BDX app](https://bdx.gg/app).
 
-BDX Market Reader shows the items and silver in your Black Desert Online Central Market warehouse. It excludes items listed for sale and silver reserved for buy orders.
+**BDX Market Reader is READ-ONLY.** It can’t move items, spend silver, or place orders.
+
+It shows the items and silver in your Black Desert Online Central Market warehouse. It excludes items listed for sale and silver reserved for buy orders.
 
 You can also [download the reader](https://github.com/ychwu/bdx-market-reader/releases/latest) and [save a CSV without BDX](#save-your-warehouse-to-a-csv).
 
