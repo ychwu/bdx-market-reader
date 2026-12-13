@@ -44,7 +44,7 @@ Each [release](https://github.com/ychwu/bdx-market-reader/releases) lists a SHA-
 
 You’ll need 64-bit Windows and .NET Framework 4.8. Double-clicking the EXE won’t start a capture.
 
-1. Log into a character with just one game client running. Close Central Market if it’s already open.
+1. In game, close Central Market if it’s open. You can stay logged in. Make sure only one game client is running.
 2. In the [PowerShell window you opened above](#how-can-i-check-my-download), run this command.
 
    ```powershell
